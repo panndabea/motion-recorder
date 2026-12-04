@@ -23,6 +23,8 @@ const state = (page: Page): Promise<DirState> =>
   });
 
 async function direct(page: Page, text: string) {
+  // The chat shell renders before IndexedDB hydration and mannequin loading finish.
+  await expect(page.getByTestId('director-stage')).toBeVisible();
   const before = (await state(page)).chat.length;
   await page.getByTestId('director-input').fill(text);
   await page.getByTestId('director-send').click();
