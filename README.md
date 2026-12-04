@@ -10,6 +10,16 @@ fetched from Google's CDN if it is not present locally.
 
 ![screenshot](docs/screenshot.png)
 
+## Hosted demo (GitHub Pages)
+
+[Open MotionRecorder](https://panndabea.github.io/motion-recorder/).
+The hosted build uses hash routes (`#/recorder`, `#/director`, `#/gaming-lab`);
+for a camera-free demo use `#/recorder?source=synthetic`.
+The rule-based Director works without installing an LLM. A local LLM is optional
+and may need explicit origin permissions and browser local-network access.
+Recordings and projects are stored per browser origin; export existing local
+recordings before switching to the hosted site.
+
 ## Quick start
 
 ```bash
