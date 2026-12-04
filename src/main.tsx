@@ -1,6 +1,6 @@
 import { StrictMode, Suspense, lazy } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes, useLocation } from 'react-router';
 import { App } from './App';
 import './styles.css';
 
@@ -12,9 +12,11 @@ function RootRedirect() {
   return <Navigate to={`/recorder${search}`} replace />;
 }
 
+const Router = import.meta.env.BASE_URL === '/motion-recorder/' ? HashRouter : BrowserRouter;
+
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <Router>
       <Routes>
         <Route path="/" element={<RootRedirect />} />
         <Route path="/recorder" element={<App />} />
@@ -36,6 +38,6 @@ createRoot(document.getElementById('root')!).render(
         />
         <Route path="*" element={<RootRedirect />} />
       </Routes>
-    </BrowserRouter>
+    </Router>
   </StrictMode>,
 );
